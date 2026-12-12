@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>おえかきパラシュートづくり｜テルル入間</title>
+<meta name="claude:search" content="店舗ワークショップの応募ランディングページ。白いパラシュートにペンで好きな絵をかいて、外で飛ばして遊ぶ工作イベントの内容・つくり方・開催概要を紹介し、ステップ式の応募フォームで希望日時や参加人数を受け付ける。青空・白い雲・黄色・オレンジの配色。イベント予約フォーム、申し込みLP。">
+<meta name="description" content="白いパラシュートに好きな絵をかいて、空へふわっと飛ばそう！2026年12月19日（土）・20日（日）テルル入間にて開催。参加無料・事前応募制・駐車場無料。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="おえかきパラシュートづくり｜テルル入間">
+<meta property="og:description" content="12/19（土）・20（日）10:00〜18:00開催。参加無料・事前応募制。じぶんの絵が、ふわっと空へ！">
+<meta property="og:url" content="https://free-workshop.github.io/parachute/">
+<meta property="og:image" content="https://free-workshop.github.io/parachute/images/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2E9BEF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#2E9BEF; --sky-d:#1A7FD8; --sky-dd:#0F5DB0; --sky-l:#9AD6FF; --sky-ll:#EAF6FF;
+  --blue:#1F5FD1; --navy:#16306A; --navy-d:#0E2150;
+  --orange:#F0521D; --orange-d:#C93C0E; --orange-dd:#9A2C08;
+  --yellow:#FFE04A; --yellow-l:#FFF4B0; --yellow-d:#E6B800;
+  --green:#22A140; --green-d:#16802F; --green-dd:#0E5E21;
+  --bg:#F3F9FF; --paper:#FFFFFF;
+  --ink:#1E2B4A; --muted:#5F6B84; --line:#D7E6F5;
+  --radius:20px;
+  --shadow:0 10px 28px rgba(15,93,176,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Zen Maru Gothic","M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;-webkit-font-smoothing:antialiased;font-feature-settings:"palt";letter-spacing:.02em}
+img{max-width:100%;height:auto;display:block}
+button{font:inherit;color:inherit}
+.round{font-family:"M PLUS Rounded 1c","Zen Maru Gothic",sans-serif}
+.wrap{width:min(100% - 32px, 960px);margin-inline:auto}
+.narrow{width:min(100% - 32px, 640px);margin-inline:auto}
+.nw{white-space:nowrap}
+.p{display:inline-block}
+h1,h2,h3,.q .desc,.alert,.step-card p,.table dd,.ba-cap,.howto-foot{word-break:auto-phrase}
+
+/* ===== 雲 ===== */
+.cloud-deco{position:absolute;pointer-events:none;color:#fff;z-index:0;opacity:.95;filter:drop-shadow(0 6px 10px rgba(15,93,176,.12))}
+.cloud-deco svg{display:block;width:100%;height:auto}
+.drift{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-10px)}to{transform:translateX(14px)}}
+.cloudline{display:block;width:100%;height:56px}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;text-align:center;padding:26px 0 0;
+  background:linear-gradient(180deg,#2C93EA 0%,#4DAEF6 34%,#8ED0FF 68%,#D6EEFF 100%)}
+.hero__inner{position:relative;z-index:2}
+.store-chip{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;padding:5px 18px;border-radius:999px;background:#fff;color:var(--navy);font-weight:900;font-size:14px;letter-spacing:.08em;box-shadow:0 4px 0 rgba(14,33,80,.15)}
+.store-chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.catch{position:relative;z-index:3;display:inline-block;margin:0;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;color:#fff;font-size:clamp(17px,4.6vw,24px);letter-spacing:.06em;text-shadow:0 2px 0 var(--navy),0 -2px 0 var(--navy),2px 0 0 var(--navy),-2px 0 0 var(--navy),2px 2px 0 var(--navy),-2px 2px 0 var(--navy),2px -2px 0 var(--navy),-2px -2px 0 var(--navy),0 5px 0 rgba(14,33,80,.35)}
+.lines{position:absolute;top:50%;width:1.6em;height:1.6em;transform:translateY(-55%);color:#fff;filter:drop-shadow(0 2px 0 rgba(14,33,80,.35))}
+.lines--l{right:100%;margin-right:.2em}
+.lines--r{left:100%;margin-left:.2em;transform:translateY(-55%) scaleX(-1)}
+
+.ttl-wrap{position:relative;width:min(100% - 12px,640px);margin:4px auto 0}
+.blob{position:absolute;left:50%;top:50%;width:min(96%,560px);transform:translate(-50%,-50%) rotate(-3deg);z-index:0;color:var(--yellow);filter:drop-shadow(0 6px 0 rgba(230,184,0,.45))}
+.ttl{position:relative;z-index:1;margin:0;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;line-height:1.08;letter-spacing:-.01em}
+.ttl .ln{display:block}
+.tt{position:relative;display:inline-block;z-index:0}
+.tt::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:#fff;-webkit-text-stroke:.2em #fff;filter:drop-shadow(0 .06em 0 rgba(14,33,80,.28))}
+.tt--o{color:var(--orange);font-size:clamp(46px,13vw,90px);rotate:-3deg;text-shadow:0 .04em 0 var(--orange-d)}
+.tt--b{color:var(--blue);font-size:clamp(42px,12vw,86px);text-shadow:0 .04em 0 var(--navy-d)}
+.tt--g{color:var(--green);font-size:clamp(36px,10vw,66px);rotate:2deg;text-shadow:0 .04em 0 var(--green-dd)}
+.bubble{position:relative;display:inline-block;margin:16px auto 0;padding:8px 22px;border-radius:999px;background:#fff;border:4px solid var(--yellow);color:var(--navy);font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:clamp(16px,4.4vw,21px);box-shadow:0 5px 0 rgba(14,33,80,.15)}
+.bubble::after{content:"";position:absolute;bottom:-14px;left:50%;width:18px;height:18px;background:#fff;border-right:4px solid var(--yellow);border-bottom:4px solid var(--yellow);transform:translateX(-50%) rotate(45deg) skew(8deg,8deg);border-bottom-right-radius:4px}
+
+.hero__visual{position:relative;margin:26px auto 0;width:min(100% - 64px,420px)}
+.hero__visual .photo{animation:float 4.5s ease-in-out infinite}
+.hero__visual img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:32px;border:6px solid #fff;box-shadow:0 18px 36px rgba(14,33,80,.25)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.badge{position:absolute;width:clamp(96px,26vw,132px);aspect-ratio:1;display:grid;place-items:center;z-index:3;color:#fff;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;line-height:1.08;text-align:center}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 4px 0 var(--sh)) drop-shadow(0 8px 12px rgba(0,0,0,.15))}
+.badge span{position:relative;font-size:clamp(20px,5.6vw,29px)}
+.badge small{display:block;font-size:.62em}
+.badge--o{top:-4%;left:-12%;--c:var(--orange);--sh:var(--orange-dd);transform:rotate(-8deg)}
+.badge--b{top:30%;right:-13%;--c:var(--blue);--sh:var(--navy-d);transform:rotate(8deg)}
+.badge--b span{font-size:clamp(17px,4.6vw,24px)}
+.badge--b small{color:var(--yellow)}
+.speech{position:relative;z-index:3;display:inline-block;margin:22px 0 0;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:clamp(20px,5.8vw,30px);color:var(--green-d);
+  text-shadow:0 2px 0 #fff,0 -2px 0 #fff,2px 0 0 #fff,-2px 0 0 #fff,2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,3px 3px 0 #fff,-3px 3px 0 #fff}
+.speech::after{content:"";display:block;height:9px;margin:-6px 6px 0;border-radius:999px;background:var(--yellow);position:relative;z-index:-1}
+.hero__date{position:relative;z-index:3;margin:18px auto 0;width:min(100% - 24px,600px);background:#fff;border:5px solid var(--yellow);border-radius:28px;padding:16px 14px 14px;box-shadow:var(--shadow)}
+.hero__date .yr{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;color:var(--navy);font-size:15px;line-height:1.2;letter-spacing:.1em}
+.hero__date .days{display:flex;justify-content:center;align-items:baseline;gap:0 2px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;color:var(--orange);font-size:clamp(24px,7.6vw,48px);line-height:1.15;white-space:nowrap}
+.dow{display:inline-grid;place-items:center;width:1.3em;height:1.3em;border-radius:50%;color:#fff;font-size:.42em;margin:0 3px;transform:translateY(-.2em)}
+.days .dow{font-size:max(.42em,12px)}
+.dow--sat{background:var(--blue)}.dow--sun{background:var(--orange)}
+.hero__date .time{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;color:var(--navy);font-size:clamp(22px,6vw,30px);line-height:1.3;letter-spacing:.04em}
+.venue{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:8px}
+.chip{display:inline-block;padding:2px 14px;border-radius:999px;color:#fff;font-weight:900;font-size:14px;line-height:1.7}
+.chip--o{background:var(--orange)}.chip--g{background:var(--green)}
+.venue b{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:clamp(22px,6vw,28px);color:var(--navy)}
+.addr{margin:2px 0 0;font-weight:700;font-size:14px;color:var(--muted)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:min(100%,340px);padding:16px 32px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:19px;color:#fff;background:linear-gradient(#FF7A3D,var(--orange) 55%,var(--orange-d));box-shadow:0 0 0 3px var(--yellow) inset,0 6px 0 var(--orange-dd),0 12px 22px rgba(154,44,8,.28);transition:transform .15s,box-shadow .15s}
+.cta:active{transform:translateY(4px);box-shadow:0 0 0 3px var(--yellow) inset,0 2px 0 var(--orange-dd)}
+.cta .arrow{font-size:.8em}
+.hero__cta{position:relative;z-index:3;margin:24px 0 4px}
+.hero__note{position:relative;z-index:3;font-size:13px;font-weight:700;color:var(--navy);margin:6px 0 0}
+.hero .cloudline{margin-top:24px;color:var(--bg)}
+
+/* ===== Sections ===== */
+.sec{padding:56px 0}
+.sec-head{text-align:center;margin-bottom:26px}
+.sec-head .en{display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:13px;letter-spacing:.26em;color:var(--sky-d);text-transform:uppercase}
+.sec-head h2{text-wrap:balance;margin:4px 0 0;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:clamp(24px,6.4vw,34px);color:var(--navy);line-height:1.4}
+.mk{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yellow) 92%,transparent 92%);padding:0 .1em}
+.sec-head h2 .o{color:var(--orange)}
+.sec-head .lead{margin:14px auto 0;max-width:34em;font-size:15px}
+
+.ba{margin:6px auto 0;max-width:440px;border-radius:24px;overflow:hidden;border:5px solid #fff;box-shadow:var(--shadow)}
+.ba img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.ba-cap{text-align:center;font-weight:900;color:var(--navy);margin:12px 0 0;font-size:15px}
+.designs-ttl{margin:34px 0 14px;text-align:center;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:19px;color:var(--green-d)}
+.designs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.designs figure{margin:0;border-radius:20px;overflow:hidden;background:#fff;border:3px solid #fff;box-shadow:0 0 0 2px var(--sky-l),var(--shadow);position:relative}
+.designs img{width:100%;aspect-ratio:9/10;object-fit:cover}
+.designs figcaption{position:absolute;left:8px;bottom:8px;padding:1px 12px;border-radius:999px;background:#fff;color:var(--navy);font-weight:900;font-size:13px;box-shadow:0 2px 0 rgba(14,33,80,.15)}
+
+.howto{position:relative;overflow:hidden;background:linear-gradient(180deg,#D8EEFF,#F3F9FF)}
+.howto .wrap{position:relative;z-index:1}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step-card{background:#fff;border:4px solid var(--yellow);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.step-card .hd{white-space:nowrap;display:flex;align-items:center;gap:8px;margin:10px 10px 0;padding:6px 12px;border-radius:999px;background:var(--sky-ll);font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:16px;color:var(--navy)}
+.step-card .num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font-size:16px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--orange)}
+.step-card img{margin:10px 10px 0;width:calc(100% - 20px);border-radius:16px;aspect-ratio:3/2;object-fit:cover}
+.step-card p{margin:0;padding:10px 14px 16px;text-align:center;font-weight:700;font-size:14.5px;line-height:1.65}
+.step-card p b{color:var(--orange)}
+.howto-foot{margin:26px auto 0;text-align:center;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;color:var(--green-d);font-size:clamp(17px,4.8vw,22px);background:var(--yellow-l);border:3px solid var(--yellow);border-radius:999px;padding:10px 18px;width:fit-content;max-width:100%}
+
+.info{background:var(--bg)}
+.table{background:#fff;border:2px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.table dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr)}
+.table dt,.table dd{margin:0;padding:14px 16px;border-bottom:1px solid var(--line)}
+.table dt{white-space:nowrap;background:var(--sky-ll);font-weight:900;color:var(--navy);font-size:14px}
+.table dd{font-size:15px}
+.table dl > :nth-last-child(-n+2){border-bottom:0}
+.table dd small{display:block;color:var(--muted);font-size:12.5px;line-height:1.6}
+.maplink{display:inline-block;margin-top:4px;color:var(--sky-dd);font-weight:700}
+.tag{display:inline-block;margin:4px 0 0;padding:0 10px;border-radius:6px;background:var(--green);color:#fff;font-size:12px;font-weight:700}
+.notice{margin-top:20px;background:#FFF3EC;border:2px solid #FFCFB8;border-radius:var(--radius);padding:18px 20px}
+.notice h3{margin:0 0 8px;color:var(--orange-d);font-size:16px}
+.notice ul{margin:0;padding-left:1.2em;font-size:14px}
+.notice li+li{margin-top:4px}
+.notice strong{color:var(--orange-d)}
+
+/* ===== Entry ===== */
+.entry{position:relative;overflow:hidden;padding:60px 0 70px;color:#fff;
+  background:radial-gradient(circle at 12px 12px,rgba(255,255,255,.12) 2px,transparent 2.5px) 0 0/24px 24px,
+  linear-gradient(180deg,var(--sky-d),var(--sky-dd))}
+.entry .narrow{position:relative;z-index:1}
+.entry .sec-head h2{color:#fff}
+.entry .sec-head .en{color:var(--yellow)}
+.entry .sec-head .lead{color:#E3F2FF}
+.card{position:relative;background:var(--paper);color:var(--ink);border:4px solid var(--yellow);border-radius:28px;padding:28px 22px 24px;box-shadow:0 20px 40px rgba(14,33,80,.3)}
+.card::before{content:"";position:absolute;top:-14px;left:50%;width:44px;height:22px;transform:translateX(-50%);border-radius:8px;background:linear-gradient(#FFF07A,var(--yellow));box-shadow:0 2px 0 var(--yellow-d)}
+.progress{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:10px}
+.progress i{height:7px;border-radius:999px;background:#E3ECF6}
+.progress i.done{background:var(--sky)}
+.progress i.now{background:var(--yellow-d)}
+.step-label{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.q{display:none}
+.q.active{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.q h3{margin:4px 0 6px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:clamp(19px,5.3vw,26px);text-wrap:balance;color:var(--navy);line-height:1.4}
+.q .desc{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.req{display:inline-block;margin-left:6px;padding:0 8px;border-radius:6px;background:var(--orange);color:#fff;font-size:11px;vertical-align:middle;font-weight:700}
+.pick-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:18px 0 4px}
+.pick-label{display:inline-flex;align-items:center;gap:8px;padding:2px 12px;border-radius:7px;color:#fff;font-weight:900;font-size:13px}
+.pick-label.first{background:var(--orange)}
+.pick-label.second{background:var(--blue)}
+.pick-now{font-size:13px;font-weight:700;color:var(--navy)}
+.daylabel{display:flex;align-items:center;margin:10px 0 6px;font-weight:900;font-size:15px}
+.daylabel .dow{font-size:12px;width:21px;height:21px;margin-left:4px;transform:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid.slots{grid-template-columns:repeat(4,1fr)}
+@media (max-width:560px){.grid.slots{grid-template-columns:repeat(2,1fr)}}
+.opt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:8px 6px;border:2px solid #CFE0F2;border-radius:14px;background:#fff;cursor:pointer;font-weight:700;font-size:15px;line-height:1.3;text-align:center;transition:background .15s,border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.opt:hover{border-color:var(--sky)}
+.opt:active{transform:scale(.97)}
+.opt[aria-pressed="true"]{background:var(--blue);border-color:var(--navy);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.opt.first-on[aria-pressed="true"]{background:var(--orange);border-color:var(--orange-d)}
+.opt:disabled{background:#EEF2F7;color:#A6B0C0;border-color:#E2E8F0;cursor:not-allowed}
+.opt small{font-size:10.5px;font-weight:700}
+.alert{margin:0 0 14px;padding:10px 14px;border-left:5px solid var(--orange);background:#FFF3EC;border-radius:8px;font-size:13.5px;font-weight:700;color:var(--orange-d)}
+.members{display:grid;gap:8px}
+.member > span{white-space:nowrap}
+.member{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 16px;border:2px solid #CFE0F2;border-radius:14px;background:#fff;font-weight:900}
+.member.on{border-color:var(--sky);background:var(--sky-ll)}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;font-size:22px;line-height:1;font-weight:700;display:grid;place-items:center}
+.stepper .minus{background:#E6EDF5;color:var(--ink)}
+.stepper .plus{background:var(--blue);color:#fff}
+.stepper button:disabled{opacity:.35;cursor:not-allowed}
+.stepper output{min-width:2.6em;text-align:center;font-weight:900;font-size:17px}
+.member-status{margin-top:12px;padding:10px;border-radius:12px;text-align:center;font-weight:900;font-size:14px;background:var(--yellow-l);color:#8A6A00}
+.member-status.ok{background:#E6F6EA;color:var(--green-d)}
+.field label{display:block;margin-bottom:6px;font-weight:900;font-size:15px}
+.field input[type=text],.field input[type=tel]{width:100%;padding:14px 16px;font:inherit;font-size:17px;border:2px solid #CFE0F2;border-radius:14px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.field input:focus{border-color:var(--sky);box-shadow:0 0 0 4px rgba(46,155,239,.18)}
+.hint{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.check{position:relative;display:flex;align-items:center;gap:10px;padding:12px;border:2px solid #CFE0F2;border-radius:14px;background:#fff;cursor:pointer;font-weight:700;font-size:14.5px;line-height:1.3}
+.check input{position:absolute;opacity:0;pointer-events:none}
+.box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #A9C2DC;background:#fff;display:grid;place-items:center;transition:.15s}
+.box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+.check:has(input:checked){border-color:var(--sky);background:var(--sky-ll)}
+input:checked + .box{background:var(--blue);border-color:var(--blue)}
+input:checked + .box::after{opacity:1}
+input:focus-visible + .box{outline:3px solid rgba(46,155,239,.4);outline-offset:2px}
+.check.wide{grid-column:1/-1}
+.policy{height:240px;overflow:auto;padding:16px 18px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:13.5px;line-height:1.85}
+.policy h4{margin:0 0 8px;color:var(--navy);font-size:15px}
+.policy h5{margin:14px 0 2px;font-size:14px}
+.policy p{margin:0}
+.policy-hint{text-align:center;font-size:12px;color:var(--muted);margin:6px 0 12px}
+.agree{position:relative;display:flex;align-items:center;gap:12px;padding:16px;border:2px solid #CFE0F2;border-radius:14px;background:#fff;cursor:pointer;font-weight:900}
+.agree:has(input:checked){border-color:var(--sky);background:var(--sky-ll)}
+.agree input{position:absolute;opacity:0}
+.agree .box{width:26px;height:26px}
+.nav{margin-top:22px;display:grid;gap:10px}
+.btn{width:100%;padding:16px;border:0;border-radius:999px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:17px;cursor:pointer;color:#fff;background:linear-gradient(#FF7A3D,var(--orange) 55%,var(--orange-d));box-shadow:0 5px 0 var(--orange-dd);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--orange-dd)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.green{background:linear-gradient(#35B954,var(--green) 55%,var(--green-d));box-shadow:0 5px 0 var(--green-dd)}
+.back{background:none;border:0;color:var(--muted);font-weight:700;text-decoration:underline;cursor:pointer;padding:6px;font-size:14px}
+.err{min-height:1.4em;margin:8px 0 0;color:var(--orange-d);font-weight:700;font-size:13.5px;text-align:center}
+.confirm-list{margin:0;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.confirm-list .row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.confirm-list .row:last-child{border-bottom:0}
+.confirm-list dt{grid-column:1;font-size:12px;font-weight:700;color:var(--muted)}
+.confirm-list dd{grid-column:1;margin:0;font-weight:900;font-size:15.5px;line-height:1.5;word-break:break-all}
+.confirm-list .edit{grid-column:2;grid-row:1/3;align-self:center;background:var(--sky-ll);border:0;border-radius:999px;padding:6px 12px;font-weight:700;font-size:12.5px;color:var(--sky-dd);cursor:pointer}
+.done{text-align:center}
+.done .medal{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:42px;box-shadow:0 0 0 5px var(--yellow),0 8px 18px rgba(0,0,0,.18)}
+.receipt{margin:16px auto;padding:16px;border:3px dashed var(--sky);border-radius:18px;background:var(--sky-ll);max-width:360px}
+.receipt span{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.receipt b{display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-size:40px;letter-spacing:.12em;color:var(--navy)}
+.done p{font-size:14.5px}
+.demo{margin-top:14px;padding:8px 12px;border-radius:10px;background:var(--yellow-l);color:#8A6A00;font-size:12.5px;font-weight:700}
+.closed{text-align:center;padding:20px 6px}
+.closed h3{color:var(--navy);font-size:22px;margin:0 0 6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* ===== Footer ===== */
+footer{background:var(--navy);color:#DDE8F8;text-align:center;padding:0 0 110px;font-size:13px}
+footer .cloudline{color:var(--sky-dd);transform:scaleY(-1);height:44px}
+footer b{display:block;font-size:16px;color:#fff;margin-top:16px}
+footer small{display:block;margin-top:10px;opacity:.7}
+
+/* ===== Sticky CTA ===== */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(14,33,80,.85) 35%);display:flex;justify-content:center;transform:translateY(120%);transition:transform .3s}
+.sticky.show{transform:none}
+.sticky .cta{padding:13px 28px;font-size:17px;width:min(100%,420px)}
+
+@media (max-width:860px){
+  .steps{grid-template-columns:1fr;gap:16px;max-width:560px;margin-inline:auto}
+  .step-card{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .step-card .hd{flex:1 1 100%}
+  .step-card img{width:44%;margin:10px 0 10px 10px;aspect-ratio:4/3}
+  .step-card p{flex:1;text-align:left;padding:10px 14px 10px 4px}
+}
+@media (max-width:700px){
+  .stepper button{width:42px;height:42px}
+  .designs{grid-template-columns:1fr 1fr;gap:10px}
+  .table dt,.table dd{padding:12px}
+  .card{padding:26px 16px 22px}
+  .check{font-size:13.5px;padding:11px 10px}
+  .badge--o{left:-9%}
+  .badge--b{right:-10%}
+}
+@media (max-width:360px){
+  .member{padding:6px 8px 6px 12px;font-size:14px;gap:6px}
+  .stepper{gap:4px}
+  .stepper button{width:36px;height:36px}
+  .stepper output{min-width:2.3em;font-size:15px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .checks{grid-template-columns:1fr}
+  .lines{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 共通SVGパーツ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="cloud" viewBox="0 0 220 110"><path fill="currentColor" d="M40 104C18 104 4 90 4 74s13-29 30-29c2-22 20-39 43-39 17 0 32 10 39 25 6-4 13-6 21-6 21 0 38 16 39 37 20 2 36 15 36 32 0 6-3 10-9 10Z"/></symbol>
+    <symbol id="lines" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M34 6 L22 16"/><path d="M36 22 L20 22"/><path d="M34 36 L22 28"/></g></symbol>
+    <symbol id="scallop" viewBox="0 0 100 100"><path fill="currentColor" d="M50 3c7 0 11 7 17 9s14-1 18 5 1 13 4 19 10 9 10 14-7 9-10 14-1 13-4 19-12 3-18 5-10 9-17 9-11-7-17-9-14 1-18-5-1-13-4-19S1 55 1 50s7-9 10-14 1-13 4-19 12-3 18-5S43 3 50 3Z"/></symbol>
+    <symbol id="cloudline" viewBox="0 0 1200 60" preserveAspectRatio="none"><path fill="currentColor" d="M0 34c30-22 72-22 100 0 30-26 72-26 100 0 30-22 72-22 100 0 30-26 72-26 100 0 30-22 72-22 100 0 30-26 72-26 100 0 30-22 72-22 100 0 30-26 72-26 100 0 30-22 72-22 100 0 30-26 72-26 100 0 30-22 72-22 100 0 30-26 72-26 100 0V60H0Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="hero" id="top">
+  <span class="cloud-deco drift" style="top:70px;left:-40px;width:150px"><svg><use href="#cloud"/></svg></span>
+  <span class="cloud-deco drift" style="top:18px;right:-30px;width:120px;animation-delay:-5s"><svg><use href="#cloud"/></svg></span>
+  <span class="cloud-deco drift" style="top:470px;left:-60px;width:180px;animation-delay:-3s"><svg><use href="#cloud"/></svg></span>
+  <span class="cloud-deco drift" style="top:610px;right:-50px;width:160px;animation-delay:-8s"><svg><use href="#cloud"/></svg></span>
+
+  <div class="hero__inner">
+    <p class="store-chip">テルル入間</p><br>
+    <p class="catch"><svg class="lines lines--l" aria-hidden="true"><use href="#lines"/></svg>つくって、そとであそぼう！<svg class="lines lines--r" aria-hidden="true"><use href="#lines"/></svg></p>
+    <div class="ttl-wrap">
+      <svg class="blob" viewBox="0 0 400 260" aria-hidden="true"><path fill="currentColor" d="M44 40C88 6 170 16 232 12s124-4 150 34 8 70 4 112 6 72-40 90-120 4-178 8S52 266 22 228 6 164 10 118 8 66 44 40Z"/></svg>
+      <h1 class="ttl">
+        <span class="ln"><span class="tt tt--o" data-t="おえかき">おえかき</span></span>
+        <span class="ln"><span class="tt tt--b" data-t="パラシュート">パラシュート</span></span>
+        <span class="ln"><span class="tt tt--g" data-t="づくり">づくり</span></span>
+      </h1>
+    </div>
+    <p class="bubble">おえかきだけでできる！</p>
+
+    <div class="hero__visual">
+      <div class="badge badge--o"><svg aria-hidden="true" style="color:var(--c)"><use href="#scallop"/></svg><span>参加<br>無料</span></div>
+      <div class="badge badge--b"><svg aria-hidden="true" style="color:var(--c)"><use href="#scallop"/></svg><span><small>事前</small>応募制</span></div>
+      <div class="photo"><img src="images/hero.jpg" alt="にじと太陽、星の絵をかいた白いパラシュートが青空にふわっとひらいている" width="554" height="739"></div>
+    </div>
+
+    <p class="speech">じぶんの絵が、ふわっと空へ！</p>
+
+    <div class="hero__date">
+      <div class="yr">2026年</div>
+      <div class="days"><span>12月19日<span class="dow dow--sat">土</span></span><span>・20日<span class="dow dow--sun">日</span></span></div>
+      <div class="time">10:00〜18:00</div>
+      <div class="venue"><span class="chip chip--o">会場</span><b>テルル入間</b><span class="chip chip--g">駐車場無料</span></div>
+      <p class="addr">埼玉県入間市下藤沢1297-4</p>
+    </div>
+
+    <div class="hero__cta"><a class="cta" href="#entry">応募フォームへ進む <span class="arrow">▼</span></a></div>
+    <p class="hero__note">参加無料・事前応募制</p>
+  </div>
+  <svg class="cloudline" aria-hidden="true"><use href="#cloudline"/></svg>
+</header>
+
+<main>
+  <section class="sec" id="about">
+    <div class="narrow">
+      <div class="sec-head">
+        <span class="en">Workshop</span>
+        <h2><span class="mk">イベント内容</span></h2>
+        <p class="lead">まっしろなパラシュートに、ペンで好きな絵をかくだけ。ハサミものりも使わないので、小さなお子さまでもかんたんにつくれます。できあがったら、くるくるまとめて上にポンッ！じぶんの絵がふわっとひらいて、空からゆっくりおりてきます。参加無料のワークショップです。</p>
+      </div>
+      <figure class="ba" style="margin-inline:auto">
+        <img src="images/before-after.jpg" alt="何もかいていない白いパラシュート（ビフォー）と、にじや太陽の絵をかいたパラシュート（アフター）の比較" loading="lazy" width="800" height="1000">
+      </figure>
+      <p class="ba-cap"><span class="p">まっしろなパラシュートが、</span><span class="p">世界にひとつの</span><span class="p">パラシュートに！</span></p>
+    </div>
+    <div class="wrap">
+      <p class="designs-ttl">どんな絵をかこうかな？</p>
+      <div class="designs">
+        <figure><img src="images/design1.jpg" alt="にじと太陽をかいたパラシュート" loading="lazy" width="500" height="555"><figcaption>にじ</figcaption></figure>
+        <figure><img src="images/design2.jpg" alt="きょうりゅうをかいたパラシュート" loading="lazy" width="500" height="555"><figcaption>きょうりゅう</figcaption></figure>
+        <figure><img src="images/design3.jpg" alt="ロケットと惑星をかいたパラシュート" loading="lazy" width="500" height="555"><figcaption>ロケット</figcaption></figure>
+        <figure><img src="images/design4.jpg" alt="お花とちょうちょをかいたパラシュート" loading="lazy" width="500" height="555"><figcaption>おはな</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec howto" id="howto">
+    <span class="cloud-deco drift" style="top:20px;right:-40px;width:150px"><svg><use href="#cloud"/></svg></span>
+    <span class="cloud-deco drift" style="bottom:40px;left:-50px;width:170px;animation-delay:-6s"><svg><use href="#cloud"/></svg></span>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="en">How to make</span>
+        <h2><span class="p">つくり方は</span> <span class="mk o nw">かんたん3ステップ</span></h2>
+      </div>
+      <div class="steps">
+        <article class="step-card">
+          <div class="hd"><span class="num">1</span>すきな絵をかこう！</div>
+          <img src="images/step1.jpg" alt="白いパラシュートにペンでにじと雲の絵をかいているところ" loading="lazy" width="480" height="290">
+          <p><span class="p">まっしろな</span><span class="p">パラシュートに</span><b><span class="p">ペンで</span><span class="p">自由に</span><span class="p">おえかき！</span></b></p>
+        </article>
+        <article class="step-card">
+          <div class="hd"><span class="num">2</span>くるくるまとめよう！</div>
+          <img src="images/step2.jpg" alt="絵をかいたパラシュートを両手でくるくるまとめているところ" loading="lazy" width="480" height="290">
+          <p><span class="p">かきおわったら、</span><b class="p">くるくるっと</b><span class="p">まとめるよ</span></p>
+        </article>
+        <article class="step-card">
+          <div class="hd"><span class="num">3</span>上にポンッ！</div>
+          <img src="images/step3.jpg" alt="ロケットや女の子の絵をかいたパラシュートが空中でひらいているところ" loading="lazy" width="600" height="400">
+          <p><span class="p">上に投げると</span><b class="p">ふわっと</b><b class="p">ひらくよ！</b></p>
+        </article>
+      </div>
+      <p class="howto-foot"><span class="p">おえかきしたら、</span><span class="p">そとであそぼう！</span></p>
+    </div>
+  </section>
+
+  <section class="sec info" id="info">
+    <div class="narrow">
+      <div class="sec-head">
+        <span class="en">Information</span>
+        <h2><span class="mk">開催概要</span></h2>
+      </div>
+      <div class="table">
+        <dl>
+          <dt>イベント名</dt><dd><span class="p">おえかきパラシュート</span><span class="p">づくり</span></dd>
+          <dt>開催日</dt><dd><span class="p">2026年</span><span class="p">12月19日（土）</span><span class="p">・20日（日）</span></dd>
+          <dt>時間</dt><dd>各日 10:00〜18:00<small><span class="p">1時間ごとの</span><span class="p">時間枠で</span><span class="p">ご応募いただけます</span></small></dd>
+          <dt>所要時間</dt><dd>約30分（目安）</dd>
+          <dt>会場</dt><dd>テルル入間<small>埼玉県入間市下藤沢1297-4</small><span class="tag">駐車場無料</span><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%9F%BC%E7%8E%89%E7%9C%8C%E5%85%A5%E9%96%93%E5%B8%82%E4%B8%8B%E8%97%A4%E6%B2%A21297-4" target="_blank" rel="noopener">地図を開く ↗</a></dd>
+          <dt>参加費</dt><dd>無料</dd>
+          <dt>応募方法</dt><dd><span class="p">このページの</span><span class="p">応募フォームから</span><span class="p">事前に</span><span class="p">お申し込みください</span><small><span class="p">各時間枠の</span><span class="p">応募状況により</span><span class="p">抽選とさせていただく</span><span class="p">場合があります</span></small></dd>
+          <dt>応募締切</dt><dd><span class="p">2026年</span><span class="p">12月18日（金）</span><span class="p">23:59</span></dd>
+        </dl>
+      </div>
+      <div class="notice">
+        <h3>ご応募の前にご確認ください</h3>
+        <ul>
+          <li>本イベントは<strong>事前応募制</strong>です。応募の時点では参加は確定しません（応募状況により抽選となる場合があります）。</li>
+          <li>当選された方にのみ、<strong>店舗よりお電話またはショートメッセージ</strong>にてご連絡します。落選された方へのご連絡はございません。</li>
+          <li>電話番号の入力に誤りがあると、当選のご連絡ができません。お間違いのないようご入力ください。</li>
+          <li>お子さまだけでのご参加はできかねます。保護者の方とご一緒にご参加ください。</li>
+          <li>ペンで絵をかくため、汚れてもよい服装でのご参加をおすすめします。</li>
+          <li>パラシュートには小さな部品（人形）がついています。3歳未満のお子さまの手の届かないところで保管してください。</li>
+          <li>できあがったパラシュートは、まわりに人や車のいない広い場所で遊んでください。</li>
+          <li>当日はイベントの主催である携帯会社のアンケートにご協力いただいております。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="entry" id="entry">
+    <span class="cloud-deco" style="top:30px;left:-50px;width:150px;opacity:.18"><svg><use href="#cloud"/></svg></span>
+    <span class="cloud-deco" style="top:120px;right:-40px;width:130px;opacity:.18"><svg><use href="#cloud"/></svg></span>
+    <div class="narrow">
+      <div class="sec-head">
+        <span class="en">Entry</span>
+        <h2>応募フォーム</h2>
+        <p class="lead"><span class="p">ご希望の日時等の</span><span class="p">ご質問にお答えください。</span><br><span class="p">最後に内容を確認してから</span><span class="p">送信します。</span></p>
+      </div>
+
+      <div class="card" id="formCard">
+        <div id="formArea">
+          <div class="progress" id="progress" aria-hidden="true"></div>
+          <div class="step-label" id="stepLabel"></div>
+
+          <form id="form" novalidate autocomplete="on">
+            <!-- ハニーポット（スパム対策） -->
+            <div class="hp" aria-hidden="true"><label>website<input type="text" name="website" id="hp" tabindex="-1" autocomplete="off"></label></div>
+
+            <!-- Q1 日程 -->
+            <section class="q" data-q="1" data-title="希望日時">
+              <h3><span class="p">ご希望の日時を</span><span class="p">選んでください</span></h3>
+              <p class="desc"><span class="p">時間枠は1時間ごとです。</span><span class="p">第1希望と第2希望を</span><span class="p">お選びください</span><span class="p">（第2希望は</span><span class="p">第1希望と別の日時）。</span></p>
+              <div class="pick-row"><span class="pick-label first">第1希望</span><span class="pick-now" id="firstNow"></span></div>
+              <div id="slotsFirst"></div>
+              <div class="pick-row"><span class="pick-label second">第2希望</span><span class="pick-now" id="secondNow"></span></div>
+              <div id="slotsSecond"></div>
+            </section>
+
+            <!-- Q2 人数 -->
+            <section class="q" data-q="2" data-title="参加人数">
+              <h3><span class="p">参加人数を</span><span class="p">教えてください</span></h3>
+              <p class="desc"><span class="p">当日ご来店される、</span><span class="p">お子さま・大人の</span><span class="p">合計人数を</span><span class="p">お選びください。</span></p>
+              <div class="alert"><span class="p">※お子さまだけでの</span><span class="p">ご参加はできかねます。</span><span class="p">保護者の方と</span><span class="p">ご一緒にご参加ください。</span></div>
+              <div class="grid" id="countOpts"></div>
+            </section>
+
+            <!-- Q3 参加者 -->
+            <section class="q" data-q="3" data-title="参加される方">
+              <h3><span class="p">当日ご参加される方を</span><span class="p">教えてください</span></h3>
+              <p class="desc" id="membersDesc"></p>
+              <div class="members" id="members"></div>
+              <div class="member-status" id="memberStatus" aria-live="polite"></div>
+            </section>
+
+            <!-- Q4 名前 -->
+            <section class="q" data-q="4" data-title="お名前">
+              <h3><span class="p">お名前を</span><span class="p">教えてください</span></h3>
+              <p class="desc"><span class="p">代表者さまのお名前を</span><span class="p">ご入力ください。</span><span class="p">ニックネームでも</span><span class="p">大丈夫です。</span></p>
+              <div class="field">
+                <label for="name">お名前（ニックネーム可）<span class="req">必須</span></label>
+                <input type="text" id="name" name="name" maxlength="40" placeholder="例：いるま はなこ" autocomplete="name">
+              </div>
+            </section>
+
+            <!-- Q5 電話 -->
+            <section class="q" data-q="5" data-title="携帯電話番号">
+              <h3><span class="p">携帯電話番号を</span><span class="p">教えてください</span></h3>
+              <div class="alert"><span class="p">当選された方には、</span><span class="p">店舗より</span><span class="p">お電話または</span><span class="p">ショートメッセージにて</span><span class="p">ご連絡します。</span><span class="p">落選の場合は</span><span class="p">ご連絡しません。</span><br><span class="p">番号に誤りがあると</span><span class="p">当選のご連絡が</span><span class="p">できませんので、</span><span class="p">お間違いのないよう</span><span class="p">ご注意ください。</span></div>
+              <div class="field">
+                <label for="phone">携帯電話番号<span class="req">必須</span></label>
+                <input type="tel" id="phone" name="phone" inputmode="numeric" maxlength="15" placeholder="例：090-1234-5678" autocomplete="tel-national">
+                <p class="hint"><span class="p">070・080・090から始まる</span><span class="p">11桁の番号を</span><span class="p">ご入力ください</span><span class="p">（ハイフンなしでも可）。</span></p>
+              </div>
+            </section>
+
+            <!-- Q6 キャリア -->
+            <section class="q" data-q="6" data-title="携帯キャリア">
+              <h3><span class="p">現在ご利用中の</span><span class="p">携帯キャリアを</span><span class="p">教えてください</span></h3>
+              <p class="desc"><span class="p">ご家族の分も含め、</span><span class="p">当てはまるものを</span><span class="p">すべてお選びください</span><span class="p">（複数選択可）。</span></p>
+              <div class="checks" id="carrierOpts"></div>
+            </section>
+
+            <!-- Q7 同意 -->
+            <section class="q" data-q="7" data-title="個人情報の取り扱い">
+              <h3>個人情報の取り扱いを<br>ご確認ください</h3>
+              <div class="policy" tabindex="0">
+                <h4>個人情報の取り扱いについて</h4>
+                <p>本フォームにご入力いただいた個人情報は、以下のとおり取り扱います。</p>
+                <h5>1. 利用目的</h5>
+                <p>本イベントの応募受付・管理、抽選、当選された方へのご連絡（お電話またはショートメッセージ）、参加日時の調整・変更・キャンセル対応、およびこれらに必要なご連絡のためにのみ利用します。ご利用中の携帯キャリアは、個人を特定しない統計情報として、本イベントおよび今後のイベント企画の参考に利用します。広告配信や営業案内など、上記以外の目的には利用しません。</p>
+                <h5>2. 個人情報を取り扱う者</h5>
+                <p>当社の本イベント運営業務に関わる担当者（会場店舗の担当者を含みます）および当社が応募受付・管理業務を委託する事業者が、上記目的の達成に必要な範囲で取り扱います。当社は、委託先に対して目的外利用を行わせず、必要かつ適切な監督を行います。</p>
+                <h5>3. 第三者への提供</h5>
+                <p>上記の業務委託に伴う場合および法令で認められる場合を除き、取得した個人情報を第三者に提供することはありません。</p>
+                <h5>4. 管理・保管</h5>
+                <p>個人情報の漏えい、紛失等を防ぐために必要な安全管理措置を講じます。また、上記目的のために保管する必要がなくなった個人情報は、法令により保存が必要な場合を除き、適切に削除・廃棄します。</p>
+              </div>
+              <p class="policy-hint">枠内をスクロールして全文をご確認ください。</p>
+              <label class="agree"><input type="checkbox" id="agree"><span class="box"></span>個人情報の取り扱いに同意する</label>
+            </section>
+
+            <!-- 確認 -->
+            <section class="q" data-q="8" data-title="入力内容の確認">
+              <h3><span class="p">入力内容を</span><span class="p">ご確認ください</span></h3>
+              <p class="desc"><span class="p">内容に間違いがなければ</span><span class="p">「この内容で応募する」を</span><span class="p">押してください。</span></p>
+              <dl class="confirm-list" id="confirmList"></dl>
+            </section>
+
+            <p class="err" id="err" role="alert"></p>
+            <div class="nav">
+              <button type="button" class="btn" id="nextBtn">次へ進む</button>
+              <button type="button" class="back" id="backBtn">前の質問に戻る</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 完了 -->
+        <div class="done" id="doneArea" hidden>
+          <div class="medal">✓</div>
+          <h3 class="round" style="margin:0;color:var(--navy);font-size:clamp(19px,5.4vw,24px)">ご応募ありがとう<br>ございました！</h3>
+          <div class="receipt"><span>受付番号</span><b id="receiptNo">-</b></div>
+          <p><span class="p">この画面の</span><span class="p">スクリーンショットを</span><span class="p">保存しておくと</span><span class="p">安心です。</span></p>
+          <p><span class="p">当選された方にのみ、</span><span class="p">店舗より</span><strong style="color:var(--orange-d)"><span class="p">お電話または</span><span class="p">ショートメッセージ</span></strong><span class="p">にてご連絡します。</span><br><span class="p">落選の場合は</span><span class="p">ご連絡いたしませんので、</span><span class="p">あらかじめご了承ください。</span></p>
+          <div class="demo" id="demoNote" hidden>※テストモードで表示しています（送信先URL未設定のため、データは保存されていません）</div>
+        </div>
+
+        <!-- 受付終了 -->
+        <div class="closed" id="closedArea" hidden>
+          <h3>応募受付は終了しました</h3>
+          <p><span class="p">たくさんのご応募</span><span class="p">ありがとうございました。</span><br><span class="p">当選された方には、</span><span class="p">店舗より</span><span class="p">お電話または</span><span class="p">ショートメッセージにて</span><span class="p">ご連絡します。</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="cloudline" aria-hidden="true"><use href="#cloudline"/></svg>
+  <b>テルル入間</b>
+  <span class="p">埼玉県入間市下藤沢1297-4</span><span class="p">（駐車場無料）</span>
+  <small><span class="p">© テルル入間</span><span class="p">&nbsp;おえかきパラシュートづくり</span></small>
+</footer>
+
+<div class="sticky" id="sticky"><a class="cta" href="#entry">応募フォームへ進む <span class="arrow">▼</span></a></div>
+
+<script>
+/* =========================================================
+   設定（ここだけ書き換えればOK）
+   ========================================================= */
+const CONFIG = {
+  // Google Apps Script の「ウェブアプリURL」を貼り付け（末尾が /exec）
+  // 空のままだと「テストモード」で動き、送信しても保存されません
+  GAS_URL: '',
+  // 応募締切（日本時間）。過ぎるとフォームが「受付終了」表示になります
+  DEADLINE: '2026-12-18T23:59:59+09:00',
+  // 受付番号の頭文字（GAS側の RECEIPT_PREFIX とそろえる）
+  RECEIPT_PREFIX: 'P'
+};
+
+const DAYS = [
+  { key: '12/19', label: '12月19日', dow: '土', cls: 'sat' },
+  { key: '12/20', label: '12月20日', dow: '日', cls: 'sun' }
+];
+const TIMES = ['10:00〜11:00','11:00〜12:00','12:00〜13:00','13:00〜14:00','14:00〜15:00','15:00〜16:00','16:00〜17:00','17:00〜18:00'];
+const COUNTS = [
+  { v: '1', label: '1名' }, { v: '2', label: '2名' }, { v: '3', label: '3名' },
+  { v: '4', label: '4名' }, { v: '5', label: '5名' }, { v: '6+', label: '6名以上' }
+];
+const MAX_MEMBERS = 10;
+const MEMBER_TYPES = ['お母さん','お父さん','お子さま','おばあちゃん','おじいちゃん','ご友人','その他'];
+const CARRIERS = ['ドコモ','au','ソフトバンク','楽天モバイル','ahamo','povo','LINEMO','UQモバイル','ワイモバイル','その他（格安SIMなど）'];
+const TOTAL_Q = 7;
+
+/* ===== アクセス数 ===== */
+const store = {
+  get(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} }
+};
+const isDemo = !/^https:\/\/script\.google\.com\//.test(CONFIG.GAS_URL);
+
+// アクセス数カウント（同じタブで1回だけ）
+if (!isDemo && !store.get('pc_viewed')) {
+  store.set('pc_viewed', '1');
+  fetch(CONFIG.GAS_URL + '?action=view', { mode: 'no-cors' }).catch(() => {});
+}
+
+/* ===== 状態 ===== */
+const state = {
+  first: null, second: null, count: null,
+  members: Object.fromEntries(MEMBER_TYPES.map(t => [t, 0])),
+  name: '', phone: '', carriers: [], agree: false
+};
+let current = 1;
+let sending = false;
+const token = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+
+const $ = s => document.querySelector(s);
+const slotLabel = (dayKey, time) => {
+  const d = DAYS.find(x => x.key === dayKey);
+  return `${d.key}(${d.dow}) ${time}`;
+};
+
+/* ===== Q1 日程 ===== */
+function renderSlots(){
+  ['first','second'].forEach(kind => {
+    const box = $(kind === 'first' ? '#slotsFirst' : '#slotsSecond');
+    box.innerHTML = '';
+    DAYS.forEach(d => {
+      const h = document.createElement('div');
+      h.className = 'daylabel';
+      h.innerHTML = `${d.label}<span class="dow dow--${d.cls}">${d.dow}</span>`;
+      box.appendChild(h);
+      const g = document.createElement('div');
+      g.className = 'grid slots';
+      TIMES.forEach(t => {
+        const val = slotLabel(d.key, t);
+        const other = kind === 'first' ? state.second : state.first;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt' + (kind === 'first' ? ' first-on' : '');
+        b.setAttribute('aria-pressed', String(state[kind] === val));
+        b.setAttribute('aria-label', `${kind === 'first' ? '第1希望' : '第2希望'} ${d.label}（${d.dow}）${t}`);
+        if (other === val) {
+          b.disabled = true;
+          b.innerHTML = `${t}<small>${kind === 'first' ? '第2希望で選択中' : '第1希望で選択中'}</small>`;
+        } else {
+          b.textContent = t;
+        }
+        b.addEventListener('click', () => { state[kind] = val; renderSlots(); clearErr(); });
+        g.appendChild(b);
+      });
+      box.appendChild(g);
+    });
+  });
+  $('#firstNow').textContent = state.first ? '：' + state.first : '';
+  $('#secondNow').textContent = state.second ? '：' + state.second : '';
+}
+
+/* ===== Q2 人数 ===== */
+function renderCounts(){
+  const box = $('#countOpts');
+  box.innerHTML = '';
+  COUNTS.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt';
+    b.textContent = c.label;
+    b.setAttribute('aria-pressed', String(state.count === c.v));
+    b.addEventListener('click', () => { state.count = c.v; renderCounts(); trimMembers(); clearErr(); });
+    box.appendChild(b);
+  });
+}
+
+/* ===== Q3 参加者 ===== */
+const memberTotal = () => Object.values(state.members).reduce((a, b) => a + b, 0);
+const memberMax = () => state.count === '6+' ? MAX_MEMBERS : Number(state.count || 0);
+const memberMin = () => state.count === '6+' ? 6 : Number(state.count || 0);
+function trimMembers(){
+  // 人数を減らした場合、超過分を後ろから減らす
+  let over = memberTotal() - memberMax();
+  for (let i = MEMBER_TYPES.length - 1; i >= 0 && over > 0; i--) {
+    const t = MEMBER_TYPES[i];
+    const cut = Math.min(state.members[t], over);
+    state.members[t] -= cut; over -= cut;
+  }
+}
+function renderMembers(){
+  const total = memberTotal(), max = memberMax(), min = memberMin();
+  const ph = a => a.map(x => `<span class="p">${x}</span>`).join('');
+  $('#membersDesc').innerHTML = state.count === '6+'
+    ? ph(['参加人数（6名以上）に','合わせて、','合計6名以上',`（最大${MAX_MEMBERS}名まで）に`,'なるよう','「＋」「−」で','選んでください。'])
+    : ph([`参加人数（${max}名）と`,'同じ人数になるように、','「＋」「−」で','選んでください。']);
+  const box = $('#members');
+  box.innerHTML = '';
+  MEMBER_TYPES.forEach(t => {
+    const n = state.members[t];
+    const row = document.createElement('div');
+    row.className = 'member' + (n > 0 ? ' on' : '');
+    row.innerHTML = `<span>${t}</span><div class="stepper">
+      <button type="button" class="minus" aria-label="${t}を1名減らす" ${n <= 0 ? 'disabled' : ''}>−</button>
+      <output aria-live="polite">${n}名</output>
+      <button type="button" class="plus" aria-label="${t}を1名増やす" ${total >= max ? 'disabled' : ''}>＋</button></div>`;
+    row.querySelector('.minus').addEventListener('click', () => { if (state.members[t] > 0) { state.members[t]--; renderMembers(); clearErr(); } });
+    row.querySelector('.plus').addEventListener('click', () => { if (memberTotal() < max) { state.members[t]++; renderMembers(); clearErr(); } });
+    box.appendChild(row);
+  });
+  const st = $('#memberStatus');
+  if (total < min) {
+    st.className = 'member-status';
+    st.textContent = state.count === '6+' ? `あと${min - total}名以上選んでください（現在${total}名）` : `あと${min - total}名選んでください（${total} / ${max}名）`;
+  } else {
+    st.className = 'member-status ok';
+    st.textContent = state.count === '6+' ? `${total}名を選択しました` : `${max}名すべて選択できました`;
+  }
+}
+const membersText = () => MEMBER_TYPES.filter(t => state.members[t] > 0).map(t => `${t}${state.members[t]}名`).join('・');
+
+/* ===== Q6 キャリア ===== */
+function renderCarriers(){
+  const box = $('#carrierOpts');
+  CARRIERS.forEach((c, i) => {
+    const l = document.createElement('label');
+    l.className = 'check' + (i === CARRIERS.length - 1 ? ' wide' : '');
+    l.innerHTML = `<input type="checkbox" value="${c}"><span class="box"></span><span>${c}</span>`;
+    l.querySelector('input').addEventListener('change', () => {
+      state.carriers = [...box.querySelectorAll('input:checked')].map(x => x.value);
+      clearErr();
+    });
+    box.appendChild(l);
+  });
+}
+
+/* ===== 入力値 ===== */
+function normalizePhone(v){
+  return v.replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0)).replace(/[^0-9]/g, '');
+}
+function formatPhone(d){ return d.length === 11 ? `${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}` : d; }
+$('#name').addEventListener('input', e => { state.name = e.target.value; clearErr(); });
+$('#phone').addEventListener('input', e => { state.phone = e.target.value; clearErr(); });
+$('#phone').addEventListener('blur', e => { const d = normalizePhone(e.target.value); if (/^0[789]0\d{8}$/.test(d)) { e.target.value = formatPhone(d); state.phone = e.target.value; } });
+$('#agree').addEventListener('change', e => { state.agree = e.target.checked; clearErr(); });
+[$('#name'), $('#phone')].forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); next(); } }));
+
+/* ===== バリデーション ===== */
+function validate(q){
+  switch (q) {
+    case 1:
+      if (!state.first) return '第1希望の日時を選んでください。';
+      if (!state.second) return '第2希望の日時を選んでください。';
+      if (state.first === state.second) return '第2希望は第1希望と別の日時を選んでください。';
+      return '';
+    case 2:
+      return state.count ? '' : '参加人数を選んでください。';
+    case 3: {
+      const total = memberTotal(), min = memberMin(), max = memberMax();
+      if (total < min || total > max) return state.count === '6+' ? '参加される方を合計6名以上選んでください。' : `参加される方を参加人数（${max}名）と同じ人数になるよう選んでください。`;
+      if (state.members['お子さま'] === total) return 'お子さまだけでのご参加はできかねます。保護者の方も含めて選んでください。';
+      return '';
+    }
+    case 4: {
+      const v = state.name.trim();
+      if (!v) return 'お名前（ニックネーム可）を入力してください。';
+      if (v.length > 40) return 'お名前は40文字以内で入力してください。';
+      return '';
+    }
+    case 5:
+      return /^0[789]0\d{8}$/.test(normalizePhone(state.phone)) ? '' : '070・080・090から始まる11桁の携帯電話番号を入力してください。';
+    case 6:
+      return state.carriers.length ? '' : '携帯キャリアを1つ以上選んでください。';
+    case 7:
+      return state.agree ? '' : '個人情報の取り扱いに同意いただける場合はチェックを入れてください。';
+  }
+  return '';
+}
+
+/* ===== 画面遷移 ===== */
+function setErr(m){ $('#err').textContent = m; }
+function clearErr(){ setErr(''); }
+function show(q, scroll = true){
+  current = q;
+  document.querySelectorAll('.q').forEach(s => s.classList.toggle('active', Number(s.dataset.q) === q));
+  const pr = $('#progress'); pr.innerHTML = '';
+  for (let i = 1; i <= TOTAL_Q; i++) { const s = document.createElement('i'); if (i < q) s.className = 'done'; else if (i === q) s.className = 'now'; pr.appendChild(s); }
+  const title = document.querySelector(`.q[data-q="${q}"]`).dataset.title;
+  $('#stepLabel').textContent = q <= TOTAL_Q ? `STEP ${q} / ${TOTAL_Q}　${title}` : `最終確認　${title}`;
+  if (q === 3) renderMembers();
+  if (q === 8) renderConfirm();
+  $('#nextBtn').textContent = q === 8 ? 'この内容で応募する' : (q === 7 ? '入力内容を確認する' : '次へ進む');
+  $('#nextBtn').classList.toggle('green', q === 8);
+  $('#backBtn').style.visibility = q === 1 ? 'hidden' : 'visible';
+  $('#backBtn').textContent = q === 8 ? '入力画面に戻る' : '前の質問に戻る';
+  clearErr();
+  if (scroll) $('#formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (q === 4) setTimeout(() => $('#name').focus({ preventScroll: true }), 350);
+  if (q === 5) setTimeout(() => $('#phone').focus({ preventScroll: true }), 350);
+}
+function next(){
+  if (sending) return;
+  if (current <= TOTAL_Q) {
+    const m = validate(current);
+    if (m) { setErr(m); return; }
+    show(current + 1);
+  } else {
+    submit();
+  }
+}
+$('#nextBtn').addEventListener('click', next);
+$('#backBtn').addEventListener('click', () => { if (!sending && current > 1) show(current - 1); });
+
+/* ===== 確認画面 ===== */
+function renderConfirm(){
+  const rows = [
+    ['第1希望', state.first, 1],
+    ['第2希望', state.second, 1],
+    ['参加人数', state.count === '6+' ? `6名以上（${memberTotal()}名）` : `${state.count}名`, 2],
+    ['当日ご参加される方', membersText(), 3],
+    ['お名前（ニックネーム）', state.name.trim(), 4],
+    ['携帯電話番号', formatPhone(normalizePhone(state.phone)), 5],
+    ['ご利用中の携帯キャリア', state.carriers.join('、'), 6],
+    ['個人情報の取り扱い', '同意する', 7]
+  ];
+  const list = $('#confirmList');
+  list.innerHTML = '';
+  rows.forEach(([k, v, q]) => {
+    const r = document.createElement('div');
+    r.className = 'row';
+    r.innerHTML = '<dt></dt><dd></dd><button type="button" class="edit">修正</button>';
+    r.querySelector('dt').textContent = k;
+    r.querySelector('dd').textContent = v;
+    r.querySelector('.edit').addEventListener('click', () => show(q));
+    list.appendChild(r);
+  });
+}
+
+/* ===== 送信 ===== */
+async function submit(){
+  for (let q = 1; q <= TOTAL_Q; q++) { const m = validate(q); if (m) { show(q); setErr(m); return; } }
+  sending = true;
+  const btn = $('#nextBtn');
+  btn.disabled = true; btn.textContent = '送信中です…';
+  const payload = {
+    token,
+    first: state.first, second: state.second,
+    count: state.count, total: memberTotal(), members: membersText(),
+    name: state.name.trim(),
+    phone: formatPhone(normalizePhone(state.phone)),
+    carriers: state.carriers,
+    agree: state.agree,
+    website: $('#hp').value
+  };
+  try {
+    let res;
+    if (isDemo) {
+      await new Promise(r => setTimeout(r, 700));
+      res = { ok: true, receiptNo: CONFIG.RECEIPT_PREFIX + String(1000 + Math.floor(Math.random() * 9000)) };
+    } else {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 30000);
+      const r = await fetch(CONFIG.GAS_URL, { method: 'POST', body: JSON.stringify(payload), signal: ctrl.signal });
+      clearTimeout(timer);
+      res = await r.json();
+    }
+    if (!res.ok) throw new Error(res.message || '送信に失敗しました。');
+    $('#receiptNo').textContent = res.receiptNo;
+    $('#demoNote').hidden = !isDemo;
+    $('#formArea').hidden = true;
+    $('#doneArea').hidden = false;
+    $('#formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    const msg = e.name === 'AbortError' ? '通信がタイムアウトしました。' : (e.message && !/fetch|network|JSON/i.test(e.message) ? e.message : '通信エラーが発生しました。');
+    setErr(msg + ' 電波の良い場所で、もう一度「この内容で応募する」を押してください。');
+    btn.disabled = false; btn.textContent = 'この内容で応募する';
+  } finally {
+    sending = false;
+  }
+}
+
+/* ===== 締切 ===== */
+function checkDeadline(){
+  if (CONFIG.DEADLINE && Date.now() > new Date(CONFIG.DEADLINE).getTime()) {
+    $('#formArea').hidden = true;
+    $('#closedArea').hidden = false;
+    document.querySelectorAll('.cta').forEach(a => a.textContent = '応募受付は終了しました');
+    return true;
+  }
+  return false;
+}
+
+/* ===== 追従ボタン（ヒーローのボタンが見えなくなったら表示、応募フォーム付近では非表示） ===== */
+(() => {
+  const sticky = $('#sticky'), heroCta = $('.hero__cta'), entry = $('#entry');
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    const heroOut = heroCta.getBoundingClientRect().bottom < 0;
+    const beforeEntry = entry.getBoundingClientRect().top > vh * 0.85;
+    sticky.classList.toggle('show', heroOut && beforeEntry);
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+
+/* ===== 初期化 ===== */
+renderSlots();
+renderCounts();
+renderCarriers();
+if (!checkDeadline()) show(1, false);
+</script>
+</body>
+</html>
